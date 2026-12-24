@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kodla mutfak</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./kutuphane/three/build/three.module.js","three/addons/":"./kutuphane/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="sahne" aria-label="Mutfağın üç boyutlu görünümü"></canvas>
+<header>
+ <h1 id="ad">Plan</h1>
+ <nav aria-label="Görünüm">
+  <button data-gorunum="icerden">İçeriden</button>
+  <button data-gorunum="maket">Maket</button>
+  <button data-gorunum="parcalar">Parçalar</button>
+  <a id="foto" href="foto.html">Foto çek</a>
+ </nav>
+</header>
+<p id="bilgi" role="status">Yükleniyor…</p>
+<script>if(location.protocol==='file:')document.getElementById('bilgi').textContent='Bu sayfa çift tıklayınca açılmaz. Klasörde "node sunucu.mjs" yazıp çıkan adresi aç.'</script>
+<script type="module">
+if(location.protocol!=='file:')import('./src/gez.js').catch(e=>{
+ console.error(e);const p=document.getElementById('bilgi');p.classList.add('hata');
+ p.textContent=/webgl/i.test(e.message)?'Bu tarayıcıda 3B görüntü (WebGL) açılamadı.':e.message;
+});
+</script>
+</body>
+</html>

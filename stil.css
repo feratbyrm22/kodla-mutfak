@@ -1,0 +1,23 @@
+:root{--kagit:#F3EFE5;--cizgi:#E7E1D3;--murekkep:#1B1A18;--kiremit:#BD3D26;--tas:#6E685E;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--kagit);color:var(--murekkep);font:400 15px/1.4 system-ui,"Segoe UI",sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none}
+header{position:fixed;inset:0 0 auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 16px;background:var(--kagit);border-bottom:1px solid var(--cizgi)}
+h1{margin:0;font-size:16px;font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+nav button,nav a,.dugme{font:inherit;color:inherit;text-decoration:none;background:none;border:1px solid transparent;border-radius:4px;padding:7px 12px;cursor:pointer}
+nav button:hover,nav a:hover,.dugme:hover{border-color:var(--murekkep)}
+nav button[aria-pressed=true]{background:var(--murekkep);color:var(--kagit)}
+#foto,.dugme{background:var(--kiremit);color:#fff}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--kiremit);outline-offset:2px}
+#bilgi{position:fixed;left:16px;bottom:16px;margin:0;max-width:min(680px,calc(100vw - 32px));padding:9px 12px;background:var(--kagit);border-radius:4px;white-space:pre-line}
+#bilgi.kod{background:var(--murekkep);color:var(--kagit);font:14px/1.5 ui-monospace,Consolas,Menlo,monospace;overflow-wrap:anywhere}
+#bilgi.hata{background:var(--kiremit);color:#fff}
+/* photo page: the picture stands in the middle, nothing lies over it */
+.foto{display:grid;grid-template-rows:auto 1fr auto;overflow:auto}
+.foto header,.foto #bilgi{position:static}
+.foto #bilgi{max-width:none;text-align:center}
+.foto main{display:grid;place-items:center;padding:16px;min-height:0}
+.foto canvas{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 130px);background:var(--cizgi)}

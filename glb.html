@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kodla mutfak: Blender için GLB</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./kutuphane/three/build/three.module.js","three/addons/":"./kutuphane/three/examples/jsm/"}}</script>
+</head>
+<body class="foto">
+<header>
+ <h1>Blender için GLB</h1>
+ <nav aria-label="GLB">
+  <a href="index.html">Mutfağa dön</a>
+  <a id="indir" class="dugme" download="mutfak.glb" hidden>mutfak.glb indir</a>
+ </nav>
+</header>
+<main></main>
+<p id="bilgi" role="status">Yükleniyor…</p>
+<script type="module">
+import('./src/glb.js').catch(e=>{console.error(e);const p=document.getElementById('bilgi');p.classList.add('hata');p.textContent='GLB çıkarılamadı: '+(e?.message||e)});
+</script>
+</body>
+</html>

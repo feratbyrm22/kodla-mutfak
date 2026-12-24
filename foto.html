@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kodla mutfak: foto</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./kutuphane/three/build/three.module.js","three/addons/":"./kutuphane/three/examples/jsm/","@meimu/mutracer":"./kutuphane/mutracer/lib/main.js","@meimu/mutracer/three":"./kutuphane/mutracer/lib/three.js","oidn-webgpu":"./kutuphane/oidn-webgpu/dist/oidn.js"}}</script>
+</head>
+<body class="foto">
+<header>
+ <h1>Foto</h1>
+ <nav aria-label="Foto">
+  <a href="index.html">Mutfağa dön</a>
+  <button id="indir" class="dugme" hidden>PNG indir</button>
+ </nav>
+</header>
+<main><canvas id="sahne" width="480" height="853" aria-label="Mutfağın ışık izlemeli görüntüsü"></canvas></main>
+<p id="bilgi" role="status">Yükleniyor…</p>
+<script>if(location.protocol==='file:')document.getElementById('bilgi').textContent='Bu sayfa çift tıklayınca açılmaz. Klasörde "node sunucu.mjs" yazıp çıkan adresi aç.'</script>
+<script type="module">
+if(location.protocol!=='file:')(async()=>{
+ if(!await navigator.gpu?.requestAdapter())throw Error('bu tarayıcıda WebGPU yok. Güncel Chrome ya da Edge ile dene.');
+ await import('./src/foto.js');
+})().catch(e=>{
+ console.error(e);const p=document.getElementById('bilgi');p.classList.add('hata');p.textContent='Foto çekilemedi: '+(e?.message||e);
+});
+</script>
+</body>
+</html>

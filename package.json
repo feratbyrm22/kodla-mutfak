@@ -1,0 +1,13 @@
+{
+  "name": "kodla-mutfak",
+  "version": "1.0.0",
+  "description": "Ölçülü plandan kodla kurulan mutfak (Three.js)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node sunucu.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
